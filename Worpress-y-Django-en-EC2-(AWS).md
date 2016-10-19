@@ -34,8 +34,29 @@ Para que esto funcione lo que debemos hacer es que en el grupo de seguridad de l
 
 Ahora si buscamos en nuestro navegador `nuestra-ip-publica:8000` vamos a ver una vista que nos dice It worked!
 
-29) Ahora vamos a instalar gunicorn que es un servidor WSGI HTTP para Python
+29) Ahora vamos a instalar gunicorn que es un servidor WSGI HTTP para Python:
 
-`apt-get install gunicorn_django`
+`$ apt-get install gunicorn_django`
 
-30) 
+30) Ahora vamos a instalar supervisor para poder mantener nuestro servidor de gunicorn arriba en todo momento, primero volvemos a root usando `$ logout`:
+
+`$ apt-get install supervisor`
+
+31) Ahora vamos a crear un script para que siempre que inicie la instancia (si es que llega a ocurrir un problema o realizamos un cambio que lo requiera) se levante el servidor con la app de Django, para esto nos vamos a dirigir al directorio `/etc/supervisor/conf.d` y creamos un nuevo archivo llamado `myapp.conf`, dentro de el escribiremos:
+
+`[program:myapp]
+directory=/home/app/myapp
+command = /usr/bin/gunicorn_django -b 0.0.0.0:8000
+user = app
+`
+
+y ejecutamos los siguientes comandos, uno despues del otro:
+
+`supervisorctl reread`
+
+`supervisorctl update`
+
+`supervisorctl restart all`
+
+
+git commit -m "Hemos terminado"
