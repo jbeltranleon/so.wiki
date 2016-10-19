@@ -32,4 +32,10 @@ y creamos un superusuario para la apliación (asi que llenaremos los datos que n
 
 Para que esto funcione lo que debemos hacer es que en el grupo de seguridad de la instancia vamos a agregar una regla tipo Custom TCP Rule la cual va a escuchar en el puerto 8000 (en total tendrémos 4 reglas la de SSH, HTTP, HTTPS y esta Custom TCP Rule)
 
-Ahora si buscamos en nuestro navegador `nuestra-ip-publica:8000` vamos a ver una vista que nos dice 
+Ahora si buscamos en nuestro navegador `nuestra-ip-publica:8000` vamos a ver una vista que nos dice It worked!
+
+29) Ahora vamos a instalar gunicorn que es un servidor WSGI HTTP para Python
+
+`apt-get install gunicorn_django`
+
+30) 
